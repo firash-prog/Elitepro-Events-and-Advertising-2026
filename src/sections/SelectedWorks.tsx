@@ -23,11 +23,20 @@ function WorkMedia({ w, t }: { w: Work; t: (k: DictKey) => string }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
 
-  const toggle = () => {
+  const toggle = async () => {
     const v = videoRef.current
     if (!v) return
-    if (playing) v.pause(); else v.play()
-    setPlaying(!playing)
+    if (playing) {
+      v.pause()
+      setPlaying(false)
+      return
+    }
+    try {
+      await v.play()
+      setPlaying(true)
+    } catch {
+      setPlaying(false)
+    }
   }
 
   return (
@@ -46,6 +55,7 @@ function WorkMedia({ w, t }: { w: Work; t: (k: DictKey) => string }) {
           />
           <button
             onClick={toggle}
+            aria-label={`${playing ? t('works.stop') : t('works.watch')}: ${t(`works.${w.n}.title` as DictKey)}`}
             className="absolute bottom-4 end-4 flex items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-[#d4af37] hover:text-black"
           >
             {playing ? <Pause size={13} /> : <Play size={13} />}
@@ -57,6 +67,7 @@ function WorkMedia({ w, t }: { w: Work; t: (k: DictKey) => string }) {
           src={w.img}
           alt={t(`works.${w.n}.title` as DictKey)}
           loading="lazy"
+          decoding="async"
           className={`w-full object-cover transition-transform duration-700 group-hover/img:scale-105 ${
             w.tall ? 'aspect-[3/4] sm:aspect-[4/5]' : 'aspect-[16/10]'
           }`}

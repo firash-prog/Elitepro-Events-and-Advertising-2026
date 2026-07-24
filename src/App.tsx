@@ -19,7 +19,7 @@ import RfpWizard from '@/sections/RfpWizard'
 import Footer from '@/sections/Footer'
 
 export default function App() {
-  const [intro, setIntro] = useState(true)
+  const [intro, setIntro] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const finishIntro = useCallback(() => setIntro(false), [])
 
   // Lock scrolling while the preloader is up
@@ -31,7 +31,9 @@ export default function App() {
   }, [intro])
 
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const lenis = new Lenis({ duration: 1.05, smoothWheel: true })
     let raf = 0
     const loop = (time: number) => {
       lenis.raf(time)

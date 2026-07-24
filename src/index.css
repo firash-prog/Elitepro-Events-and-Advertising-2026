@@ -51,7 +51,7 @@
 
   body {
     @apply text-foreground antialiased;
-    font-family: 'Plus Jakarta Sans', 'Inter', 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Tajawal', system-ui, sans-serif;
     background:
       radial-gradient(ellipse 80% 50% at 50% -10%, rgba(47, 107, 255, 0.14), transparent 60%),
       linear-gradient(180deg, var(--royal-deep) 0%, var(--royal-mid) 55%, var(--royal-deep) 100%);
@@ -61,16 +61,32 @@
   }
 
   html[dir='rtl'] body {
-    font-family: 'IBM Plex Sans Arabic', 'Tajawal', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Tajawal', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  main > section:not(#top) {
+    content-visibility: auto;
+    contain-intrinsic-size: 900px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      background-attachment: scroll;
+    }
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Cabinet Grotesk', 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Tajawal', system-ui, sans-serif;
     letter-spacing: -0.015em;
   }
 
   html[dir='rtl'] h1, html[dir='rtl'] h2, html[dir='rtl'] h3, html[dir='rtl'] .font-display {
-    font-family: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+    font-family: 'Tajawal', 'Plus Jakarta Sans', system-ui, sans-serif;
     letter-spacing: 0 !important;
   }
 
@@ -382,6 +398,17 @@ html[dir='rtl'] .scroll-progress {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
   .ticker-track, .bg-grid-tech, .text-gold-gradient, .anim-float, .hero-zoom,
   .preloader-haze, .preloader-mote {
     animation: none !important;

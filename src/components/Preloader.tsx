@@ -4,9 +4,9 @@ import ParticleField from '@/components/preloader/ParticleField'
 import StageSpotlight from '@/components/preloader/StageSpotlight'
 
 // Timing (ms)
-const GATHER_MS = 1400 // particles assemble into monogram
-const HOLD_MS = 2200 // monogram holds, then phrase plays
-const TOTAL_MS = 5800 // shutter exit begins
+const GATHER_MS = 700 // particles assemble into monogram
+const HOLD_MS = 650 // monogram holds, then phrase plays
+const TOTAL_MS = 2400 // shutter exit begins
 
 type Phase = 'gather' | 'phrase' | 'exit'
 
@@ -59,7 +59,10 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
             <motion.img
               src="/media/brand-lockup.png"
               alt="ElitePro Events & Advertising"
-              className="relative w-[min(46vw,220px)] sm:w-[min(38vw,260px)]"
+              width={854}
+              height={908}
+              decoding="async"
+              className="relative h-auto w-[min(46vw,220px)] sm:w-[min(38vw,260px)]"
               initial={{ opacity: 0, scale: 0.82, filter: 'blur(10px)' }}
               animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
               transition={{ duration: 1, delay: GATHER_MS / 1000, ease: [0.16, 1, 0.3, 1] }}

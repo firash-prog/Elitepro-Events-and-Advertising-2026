@@ -68,16 +68,28 @@ export default function About() {
           <img
             src="/media/case-ballroom.webp"
             alt="ElitePro gala production"
+            width={1080}
+            height={1440}
+            loading="lazy"
+            decoding="async"
             className="col-span-2 aspect-[16/10] w-full rounded-2xl border border-white/10 object-cover object-[center_68%]"
           />
           <img
             src="/media/case-svp-portrait.webp"
             alt="Executive portrait installation"
+            width={900}
+            height={1600}
+            loading="lazy"
+            decoding="async"
             className="aspect-[3/4] w-full rounded-2xl border border-white/10 object-cover"
           />
           <img
             src="/media/case-golden-sculpture.webp"
             alt="Golden structural sculpture"
+            width={900}
+            height={1600}
+            loading="lazy"
+            decoding="async"
             className="aspect-[3/4] w-full rounded-2xl border border-white/10 object-cover"
           />
           <div className="glass-gold absolute -bottom-4 start-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5">

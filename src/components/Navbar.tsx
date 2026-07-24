@@ -73,6 +73,8 @@ export default function Navbar() {
             <div className="glass flex items-center rounded-full p-1 text-xs font-semibold">
               <button
                 onClick={() => setLang('en')}
+                aria-pressed={lang === 'en'}
+                aria-label="View site in English"
                 className={`rounded-full px-3 py-1.5 transition-all ${
                   lang === 'en' ? 'bg-[#d4af37] text-black' : 'text-white/60 hover:text-white'
                 }`}
@@ -81,6 +83,8 @@ export default function Navbar() {
               </button>
               <button
                 onClick={() => setLang('ar')}
+                aria-pressed={lang === 'ar'}
+                aria-label="عرض الموقع باللغة العربية"
                 className={`rounded-full px-3 py-1.5 transition-all ${
                   lang === 'ar' ? 'bg-[#d4af37] text-black' : 'text-white/60 hover:text-white'
                 }`}
@@ -94,6 +98,8 @@ export default function Navbar() {
               onClick={() => setOpen(true)}
               className="group glass flex items-center gap-2.5 rounded-full px-4 py-2.5 text-white transition-all hover:border-[#d4af37]/40"
               aria-label={t('nav.menu')}
+              aria-expanded={open}
+              aria-controls="site-menu"
             >
               <span className="hidden text-xs font-bold tracking-[0.18em] text-white/70 transition-colors group-hover:text-white sm:block">
                 {t('nav.menu')}
@@ -117,6 +123,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
+            id="site-menu"
             role="dialog"
             aria-modal="true"
             aria-label={t('nav.menu')}

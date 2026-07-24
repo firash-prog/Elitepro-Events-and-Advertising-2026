@@ -13,7 +13,7 @@ const COLORS = ['#d4af37', '#f5e6b8', '#e9c85e', '#d4af37', '#00e6a1', '#ffffff'
  * Particle halo — two concentric rings the swarm gathers into,
  * framing the official ElitePro logo at center stage.
  */
-const RING_POINTS = 340
+const RING_POINTS = 220
 
 /**
  * Gold particle swarm: gathers from a scattered field into the ElitePro
@@ -23,8 +23,14 @@ export default function ParticleField({ mode, glow = false }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
   const modeRef = useRef(mode)
   const glowRef = useRef(glow)
-  modeRef.current = mode
-  glowRef.current = glow
+
+  useEffect(() => {
+    modeRef.current = mode
+  }, [mode])
+
+  useEffect(() => {
+    glowRef.current = glow
+  }, [glow])
 
   useEffect(() => {
     const canvas = ref.current!
@@ -83,7 +89,7 @@ export default function ParticleField({ mode, glow = false }: Props) {
     })
 
     // Ambient dust (never forms the glyph)
-    const dust = Array.from({ length: 50 }, () => ({
+    const dust = Array.from({ length: 28 }, () => ({
       x: Math.random() * w, y: Math.random() * h,
       vx: (Math.random() - 0.5) * 0.25, vy: -0.08 - Math.random() * 0.2,
       size: 0.6 + Math.random() * 1.2, alpha: 0.08 + Math.random() * 0.2,
