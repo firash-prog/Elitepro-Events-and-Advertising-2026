@@ -87,7 +87,7 @@ export default function CapabilitiesPillars() {
                 onMouseEnter={() => {
                   if (window.matchMedia('(pointer: fine)').matches) setExpanded(i)
                 }}
-                className={`group relative cursor-pointer overflow-hidden rounded-2xl border transition-all duration-700 ease-[cubic-bezier(0.25,1,0.35,1)] ${
+                className={`group relative cursor-pointer overflow-hidden rounded-2xl border transition-all duration-700 ease-out ${
                   isOpen
                     ? 'border-[#d4af37]/40 shadow-[0_24px_60px_-24px_rgba(47,107,255,0.5)] lg:flex-[3.4]'
                     : 'border-white/10 hover:border-white/25 lg:flex-1'
