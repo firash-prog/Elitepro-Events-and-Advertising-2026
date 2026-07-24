@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import ParticleField from '@/components/preloader/ParticleField'
-import StageSpotlight from '@/components/preloader/StageSpotlight'
 
 // Timing (ms)
 const GATHER_MS = 1400 // particles assemble into monogram
@@ -38,13 +37,11 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       role="status"
       aria-label="Loading ElitePro Events & Advertising"
     >
-      {/* Vignette */}
-      <div className="preloader-vignette absolute inset-0" aria-hidden />
+      {/* faint vignette */}
+      <div className="preloader-vignette absolute inset-0 opacity-60" aria-hidden />
 
-      <StageSpotlight />
-
-      {/* Particles: gather → halo → scatter */}
-      <ParticleField mode={phase === 'exit' ? 'scatter' : 'gather'} glow={phase !== 'exit'} />
+      {/* Minimal particles: soft halo that gathers then lifts */}
+      <ParticleField mode={phase === 'exit' ? 'scatter' : 'gather'} />
 
       {/* Official logo materializes inside the particle halo */}
       <AnimatePresence>
@@ -65,19 +62,11 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
               transition={{ duration: 1, delay: GATHER_MS / 1000, ease: [0.16, 1, 0.3, 1] }}
             />
             <motion.div
-              className="mt-6 h-px w-28 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"
+              className="mt-7 h-px w-28 bg-gradient-to-r from-transparent via-[#d4af37]/70 to-transparent"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: GATHER_MS / 1000 + 0.5 }}
             />
-            <motion.span
-              className="mt-3 text-[9px] font-bold tracking-[0.4em] text-white/40"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: GATHER_MS / 1000 + 0.7 }}
-            >
-              LIVE EVENT ECOSYSTEMS
-            </motion.span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -103,9 +92,9 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
                 </motion.span>
               </span>
             ))}
-            {/* Underline flourish */}
+            {/* Minimal underline */}
             <motion.span
-              className="mx-auto mt-5 block h-[3px] w-40 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f5e6b8] to-[#00e6a1]"
+              className="mx-auto mt-6 block h-px w-24 bg-white/25"
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
@@ -114,37 +103,24 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
         )}
       </AnimatePresence>
 
-      {/* Corner accents — top */}
+      {/* Minimal corner accents */}
       <motion.div
-        className="absolute inset-x-0 top-0 flex items-center justify-between px-6 py-5 sm:px-10"
+        className="absolute inset-x-0 top-0 flex items-center justify-between px-6 py-6 sm:px-12"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.4 }}
+        transition={{ duration: 1.2, delay: 0.5 }}
       >
-        <span className="text-[9px] font-bold tracking-[0.34em] text-white/30">
-          EST. DAMMAM — KSA
-        </span>
-        <span className="text-[9px] font-bold tracking-[0.34em] text-white/30">
-          LIVE EVENT ECOSYSTEMS
-        </span>
+        <span className="text-[9px] font-medium tracking-[0.4em] text-white/25">DAMMAM — KSA</span>
+        <span className="text-[9px] font-medium tracking-[0.4em] text-white/25">EST. 2020</span>
       </motion.div>
-
-      {/* Corner accents — bottom */}
       <motion.div
-        className="absolute inset-x-0 bottom-0 flex items-center justify-between px-6 py-5 sm:px-10"
+        className="absolute inset-x-0 bottom-0 flex items-center justify-between px-6 py-6 sm:px-12"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.4 }}
+        transition={{ duration: 1.2, delay: 0.5 }}
       >
-        <div className="flex items-center gap-2">
-          <span className="anim-pulse-dot h-1.5 w-1.5 rounded-full bg-[#00e6a1]" />
-          <span className="text-[9px] font-bold tracking-[0.34em] text-white/30">
-            CURTAIN RISES
-          </span>
-        </div>
-        <span className="text-[9px] font-bold tracking-[0.34em] text-[#d4af37]/60">
-          VISION 2030
-        </span>
+        <span className="text-[9px] font-medium tracking-[0.4em] text-white/25">VISION 2030</span>
+        <span className="text-[9px] font-medium tracking-[0.4em] text-white/25">GCC</span>
       </motion.div>
 
       {/* Shutter exit — five vertical blades */}

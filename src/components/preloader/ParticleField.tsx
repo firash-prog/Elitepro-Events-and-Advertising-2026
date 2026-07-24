@@ -7,13 +7,13 @@ interface Props {
   glow?: boolean // gold burst when monogram completes
 }
 
-const COLORS = ['#d4af37', '#f5e6b8', '#e9c85e', '#d4af37', '#00e6a1', '#ffffff']
+const COLORS = ['#f5e6b8', '#d4af37', '#ffffff', '#e9c85e', '#8fa8c8']
 
 /**
  * Particle halo — two concentric rings the swarm gathers into,
  * framing the official ElitePro logo at center stage.
  */
-const RING_POINTS = 340
+const RING_POINTS = 260
 
 /**
  * Gold particle swarm: gathers from a scattered field into the ElitePro
@@ -75,10 +75,10 @@ export default function ParticleField({ mode, glow = false }: Props) {
         x, y,
         vx: 0, vy: 0,
         tx: t.x, ty: t.y,
-        size: 1.8 + Math.random() * 2.0,
+        size: 1.2 + Math.random() * 1.6,
         c: COLORS[(Math.random() * COLORS.length) | 0],
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.5 + Math.random() * 0.5,
+        alpha: 0.35 + Math.random() * 0.45,
       }
     })
 
@@ -152,7 +152,7 @@ export default function ParticleField({ mode, glow = false }: Props) {
         ctx.fillStyle = p.c
         if (glowOn) {
           ctx.shadowColor = p.c
-          ctx.shadowBlur = 10
+          ctx.shadowBlur = 6
         }
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)

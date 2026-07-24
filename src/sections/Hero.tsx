@@ -123,9 +123,9 @@ export default function Hero() {
         className="absolute inset-0"
         style={{ background: 'linear-gradient(180deg, rgba(10,25,47,0.35) 0%, rgba(8,18,34,0.88) 100%)' }}
       />
-      {/* Parallax atmosphere orbs */}
-      <div ref={orbARef} className="absolute -start-40 top-1/3 h-96 w-96 rounded-full bg-[#2f6bff]/14 blur-[120px] will-change-transform" />
-      <div ref={orbBRef} className="absolute -end-40 top-1/2 h-96 w-96 rounded-full bg-[#d4af37]/10 blur-[120px] will-change-transform" />
+      {/* Parallax atmosphere orbs (subtle) */}
+      <div ref={orbARef} className="absolute -start-40 top-1/3 h-96 w-96 rounded-full bg-[#2f6bff]/8 blur-[120px] will-change-transform" />
+      <div ref={orbBRef} className="absolute -end-40 top-1/2 h-96 w-96 rounded-full bg-[#d4af37]/6 blur-[120px] will-change-transform" />
 
       {/* Tap-to-play fallback (low-power mode / data saver / autoplay block) */}
       {needsTap && (
@@ -144,10 +144,10 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="glass mb-6 flex items-center gap-2.5 rounded-full px-4 py-2 sm:mb-8"
+          className="mb-6 flex items-center gap-2.5 rounded-full border border-white/10 px-4 py-2 sm:mb-8"
         >
-          <span className="anim-pulse-dot h-2 w-2 rounded-full bg-[#00e6a1]" />
-          <span className="text-[10px] font-bold tracking-[0.18em] text-white/90 sm:text-[11px] sm:tracking-[0.22em]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />
+          <span className="text-[10px] font-semibold tracking-[0.22em] text-white/70 sm:text-[11px]">
             {t('hero.badge')}
           </span>
         </motion.div>
