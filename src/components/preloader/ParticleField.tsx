@@ -23,8 +23,11 @@ export default function ParticleField({ mode, glow = false }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
   const modeRef = useRef(mode)
   const glowRef = useRef(glow)
-  modeRef.current = mode
-  glowRef.current = glow
+
+  useEffect(() => {
+    modeRef.current = mode
+    glowRef.current = glow
+  }, [mode, glow])
 
   useEffect(() => {
     const canvas = ref.current!

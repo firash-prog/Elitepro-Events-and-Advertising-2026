@@ -4,9 +4,9 @@ import ParticleField from '@/components/preloader/ParticleField'
 import StageSpotlight from '@/components/preloader/StageSpotlight'
 
 // Timing (ms)
-const GATHER_MS = 1400 // particles assemble into monogram
-const HOLD_MS = 2200 // monogram holds, then phrase plays
-const TOTAL_MS = 5800 // shutter exit begins
+const GATHER_MS = 700 // particles assemble into monogram
+const HOLD_MS = 600 // monogram holds, then phrase plays
+const TOTAL_MS = 2300 // shutter exit begins
 
 type Phase = 'gather' | 'phrase' | 'exit'
 
@@ -16,7 +16,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     const t1 = setTimeout(() => setPhase('phrase'), GATHER_MS + HOLD_MS)
     const t2 = setTimeout(() => setPhase('exit'), TOTAL_MS)
-    const t3 = setTimeout(onDone, TOTAL_MS + 550)
+    const t3 = setTimeout(onDone, TOTAL_MS + 500)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)

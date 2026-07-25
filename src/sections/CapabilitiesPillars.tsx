@@ -81,13 +81,15 @@ export default function CapabilitiesPillars() {
           {PILLARS.map((p, i) => {
             const isOpen = expanded === i
             return (
-              <div
+              <button
+                type="button"
                 key={p.title}
                 onClick={() => setExpanded(i)}
                 onMouseEnter={() => {
                   if (window.matchMedia('(pointer: fine)').matches) setExpanded(i)
                 }}
-                className={`group relative cursor-pointer overflow-hidden rounded-2xl border transition-all duration-700 ease-[cubic-bezier(0.25,1,0.35,1)] ${
+                aria-expanded={isOpen}
+                className={`group relative w-full cursor-pointer overflow-hidden rounded-2xl border text-start transition-all duration-700 ease-out ${
                   isOpen
                     ? 'border-[#d4af37]/40 shadow-[0_24px_60px_-24px_rgba(47,107,255,0.5)] lg:flex-[3.4]'
                     : 'border-white/10 hover:border-white/25 lg:flex-1'
@@ -200,7 +202,7 @@ export default function CapabilitiesPillars() {
                   className="absolute bottom-0 start-0 h-[3px] transition-all duration-700"
                   style={{ background: p.accent, width: isOpen ? '100%' : '0%' }}
                 />
-              </div>
+              </button>
             )
           })}
         </motion.div>

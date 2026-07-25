@@ -45,9 +45,11 @@ export default function Faq() {
                 }`}
               >
                 <button
+                  id={`faq-trigger-${n}`}
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="flex w-full items-center justify-between gap-4 p-5 text-start sm:p-6"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${n}`}
                 >
                   <span className="text-sm font-bold leading-snug text-white sm:text-base">
                     {t(`faq.${n}.q` as DictKey)}
@@ -68,9 +70,14 @@ export default function Faq() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
                     >
-                      <p className="px-5 pb-5 text-sm leading-relaxed text-white/65 sm:px-6 sm:pb-6">
+                      <div
+                        id={`faq-panel-${n}`}
+                        role="region"
+                        aria-labelledby={`faq-trigger-${n}`}
+                        className="px-5 pb-5 text-sm leading-relaxed text-white/65 sm:px-6 sm:pb-6"
+                      >
                         {t(`faq.${n}.a` as DictKey)}
-                      </p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>

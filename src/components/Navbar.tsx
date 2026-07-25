@@ -72,7 +72,10 @@ export default function Navbar() {
             {/* EN | AR switcher */}
             <div className="glass flex items-center rounded-full p-1 text-xs font-semibold">
               <button
+                type="button"
                 onClick={() => setLang('en')}
+                aria-pressed={lang === 'en'}
+                aria-label="Switch to English"
                 className={`rounded-full px-3 py-1.5 transition-all ${
                   lang === 'en' ? 'bg-[#d4af37] text-black' : 'text-white/60 hover:text-white'
                 }`}
@@ -80,7 +83,10 @@ export default function Navbar() {
                 EN
               </button>
               <button
+                type="button"
                 onClick={() => setLang('ar')}
+                aria-pressed={lang === 'ar'}
+                aria-label="التبديل إلى العربية"
                 className={`rounded-full px-3 py-1.5 transition-all ${
                   lang === 'ar' ? 'bg-[#d4af37] text-black' : 'text-white/60 hover:text-white'
                 }`}
@@ -91,9 +97,12 @@ export default function Navbar() {
 
             {/* Sandwich trigger */}
             <button
+              type="button"
               onClick={() => setOpen(true)}
               className="group glass flex items-center gap-2.5 rounded-full px-4 py-2.5 text-white transition-all hover:border-[#d4af37]/40"
               aria-label={t('nav.menu')}
+              aria-expanded={open}
+              aria-controls="site-menu"
             >
               <span className="hidden text-xs font-bold tracking-[0.18em] text-white/70 transition-colors group-hover:text-white sm:block">
                 {t('nav.menu')}
@@ -112,6 +121,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="site-menu"
             className="fixed inset-0 z-[80] flex flex-col overflow-hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

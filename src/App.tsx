@@ -31,6 +31,8 @@ export default function App() {
   }, [intro])
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
     let raf = 0
     const loop = (time: number) => {
@@ -61,11 +63,12 @@ export default function App() {
   return (
     <I18nProvider>
       <div className="min-h-screen text-white">
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <AnimatePresence>{intro && <Preloader onDone={finishIntro} />}</AnimatePresence>
         <Cursor />
         <ScrollProgress />
         <Navbar />
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <Hero />
           <HeroMetrics />
           <TrustBanner />
