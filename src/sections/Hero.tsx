@@ -10,19 +10,12 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const videoWrapRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [videoSrc, setVideoSrc] = useState<string | null>(null)
-  const [needsTap, setNeedsTap] = useState(false)
-
-  // Pick video quality based on viewport width & data-saver preference
-  useEffect(() => {
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    if (saveData) {
-      setNeedsTap(true)
-      return
-    }
-    const small = window.matchMedia('(max-width: 640px)').matches
-    setVideoSrc(small ? '/media/hero-640.mp4' : '/media/hero-720.mp4')
-  }, [])
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ?? false
+  const [videoSrc, setVideoSrc] = useState<string | null>(() => {
+    if (saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null
+    return window.matchMedia('(max-width: 640px)').matches ? '/media/hero-640.mp4' : '/media/hero-720.mp4'
+  })
+  const [needsTap, setNeedsTap] = useState(saveData)
 
   // Robust autoplay + play/pause tied to viewport visibility
   useEffect(() => {
@@ -99,6 +92,9 @@ export default function Hero() {
           src="/media/hero-poster.jpg"
           alt=""
           aria-hidden
+          width={1920}
+          height={1080}
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
         />
         {videoSrc && (

@@ -1,5 +1,18 @@
 import { motion } from 'framer-motion'
 
+const MOTES = Array.from({ length: 14 }, (_, i) => {
+  const seed = (i * 37) % 101
+  const size = 1.5 + (seed % 20) / 10
+  return {
+    left: `${38 + (seed % 24)}%`,
+    top: `${8 + ((seed * 3) % 70)}%`,
+    animationDelay: `${(seed % 60) / 10}s`,
+    animationDuration: `${5 + (seed % 50) / 10}s`,
+    width: `${size}px`,
+    height: `${size}px`,
+  }
+})
+
 /**
  * Cinematic stage spotlight: soft cone from above, elliptical ground
  * glow, faint haze, and drifting dust motes inside the beam.
@@ -27,19 +40,8 @@ export default function StageSpotlight() {
       />
 
       {/* Dust motes inside the beam */}
-      {Array.from({ length: 14 }).map((_, i) => (
-        <span
-          key={i}
-          className="preloader-mote"
-          style={{
-            left: `${38 + Math.random() * 24}%`,
-            top: `${8 + Math.random() * 70}%`,
-            animationDelay: `${Math.random() * 6}s`,
-            animationDuration: `${5 + Math.random() * 5}s`,
-            width: `${1.5 + Math.random() * 2}px`,
-            height: `${1.5 + Math.random() * 2}px`,
-          }}
-        />
+      {MOTES.map((style, i) => (
+        <span key={i} className="preloader-mote" style={style} />
       ))}
     </div>
   )

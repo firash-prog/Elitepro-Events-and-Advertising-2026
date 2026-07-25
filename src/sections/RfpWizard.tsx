@@ -218,11 +218,17 @@ export default function RfpWizard() {
                   {step === 0 && (
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {EVENT_TYPES.map((e) => (
-                        <div key={e.key} onClick={() => setEventType(e.key)} className={optionCls(eventType === e.key)}>
-                          <e.icon size={22} className={eventType === e.key ? 'text-[#d4af37]' : 'text-white/50'} />
+                        <button
+                          type="button"
+                          key={e.key}
+                          onClick={() => setEventType(e.key)}
+                          className={optionCls(eventType === e.key)}
+                          aria-pressed={eventType === e.key}
+                        >
+                          <e.icon size={22} aria-hidden className={eventType === e.key ? 'text-[#d4af37]' : 'text-white/50'} />
                           <span className="font-semibold text-white">{t(e.label)}</span>
-                          {eventType === e.key && <Check size={16} className="ms-auto text-[#00e6a1]" />}
-                        </div>
+                          {eventType === e.key && <Check size={16} aria-hidden className="ms-auto text-[#00e6a1]" />}
+                        </button>
                       ))}
                     </div>
                   )}
@@ -230,11 +236,17 @@ export default function RfpWizard() {
                   {step === 1 && (
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                       {LOCATIONS.map((l) => (
-                        <div key={l.key} onClick={() => setLocation(l.key)} className={optionCls(location === l.key)}>
-                          <MapPin size={18} className={location === l.key ? 'text-[#d4af37]' : 'text-white/50'} />
+                        <button
+                          type="button"
+                          key={l.key}
+                          onClick={() => setLocation(l.key)}
+                          className={optionCls(location === l.key)}
+                          aria-pressed={location === l.key}
+                        >
+                          <MapPin size={18} aria-hidden className={location === l.key ? 'text-[#d4af37]' : 'text-white/50'} />
                           <span className="font-semibold text-white">{t(l.label)}</span>
-                          {location === l.key && <Check size={16} className="ms-auto text-[#00e6a1]" />}
-                        </div>
+                          {location === l.key && <Check size={16} aria-hidden className="ms-auto text-[#00e6a1]" />}
+                        </button>
                       ))}
                     </div>
                   )}
@@ -245,16 +257,18 @@ export default function RfpWizard() {
                         {SERVICES.map((s) => {
                           const active = services.includes(s.key)
                           return (
-                            <div
+                            <button
+                              type="button"
                               key={s.key}
                               onClick={() =>
                                 setServices((prev) => (active ? prev.filter((k) => k !== s.key) : [...prev, s.key]))
                               }
                               className={optionCls(active)}
+                              aria-pressed={active}
                             >
                               <span className="text-sm font-semibold text-white">{t(s.label)}</span>
-                              {active && <Check size={15} className="ms-auto text-[#00e6a1]" />}
-                            </div>
+                              {active && <Check size={15} aria-hidden className="ms-auto text-[#00e6a1]" />}
+                            </button>
                           )
                         })}
                       </div>
@@ -267,6 +281,8 @@ export default function RfpWizard() {
                         </div>
                         <input
                           type="range"
+                          aria-label={t('rfp.guests')}
+                          aria-valuetext={guests.toLocaleString()}
                           min={50}
                           max={10000}
                           step={50}
@@ -293,12 +309,16 @@ export default function RfpWizard() {
                         ] as const
                       ).map((f) => (
                         <div key={f.k}>
-                          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50">
+                          <label htmlFor={`rfp-${f.k}`} className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50">
                             {t(f.label)}
                           </label>
                           <input
+                            id={`rfp-${f.k}`}
+                            name={f.k}
                             type={f.type}
                             value={form[f.k]}
+                            autoComplete={f.k === 'name' ? 'name' : f.k === 'company' ? 'organization' : f.k === 'email' ? 'email' : 'tel'}
+                            required={f.k !== 'phone'}
                             onChange={(e) => setForm({ ...form, [f.k]: e.target.value })}
                             className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/25 focus:border-[#d4af37]"
                             dir={f.k === 'email' || f.k === 'phone' ? 'ltr' : undefined}
