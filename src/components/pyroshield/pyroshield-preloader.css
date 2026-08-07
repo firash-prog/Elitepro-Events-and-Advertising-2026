@@ -1,0 +1,492 @@
+/* ==========================================================================
+   Pyroshield — kinetic type preloader
+   --------------------------------------------------------------------------
+   Character-level micro-animations run on CSS keyframes (cheap, compositor
+   friendly, and restart for free when React re-keys a word). Framer Motion
+   handles the phase orchestration: responder plate, tagline entry and the
+   curtain exit.
+
+   Golden-ratio split of the palette:
+     ~61.8%  deep blue   — the four kinetic service words
+     ~38.2%  fiery orange — the tagline, the shimmer trace and the embers
+   ========================================================================== */
+
+.pyroshield-preloader {
+  --pyro-charcoal: #0f1115;
+  --pyro-charcoal-deep: #0a0c0f;
+  --pyro-charcoal-lift: #1b1e24;
+
+  /* Primary — deep blue (61.8%) */
+  --pyro-blue-deep: #0b2a6b;
+  --pyro-blue: #2a5fd8;
+  --pyro-blue-lift: #5b92ff;
+
+  /* Accent — fiery orange-red (38.2%) */
+  --pyro-orange: #f97316;
+  --pyro-orange-deep: #ef4444;
+  --pyro-ember: #ffc48a;
+  --pyro-ember-hot: #fff1dc;
+
+  /* Type scale — every value of the tagline is exactly 1.618x the service
+     word's, floors and viewport slopes included. */
+  --pyro-word-size: clamp(1.05rem, 5.6vw, 2.84rem);
+  --pyro-tagline-size: clamp(1.7rem, 9.06vw, 4.6rem);
+
+  /* Motion */
+  --pyro-char-duration: 620ms;
+  --pyro-char-stagger: 42ms;
+  --pyro-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 42%, rgba(43, 96, 216, 0.1), transparent 68%),
+    radial-gradient(ellipse 70% 46% at 50% 96%, rgba(239, 68, 68, 0.11), transparent 70%),
+    linear-gradient(180deg, var(--pyro-charcoal-deep) 0%, var(--pyro-charcoal) 48%, var(--pyro-charcoal-deep) 100%);
+  font-family: Montserrat, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #fff;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Responder plate — the firefighter, folded into the background rather than
+   sat on top of it: duotone-tinted, feathered to nothing at every edge, and
+   drifting on a very slow Ken Burns so it reads as atmosphere, not as a photo.
+   -------------------------------------------------------------------------- */
+
+.pyroshield-preloader__responder {
+  position: absolute;
+  right: -12%;
+  bottom: -14%;
+  width: min(78vh, 62vw, 640px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .pyroshield-preloader__responder {
+    right: -26%;
+    bottom: -8%;
+    width: 108vw;
+  }
+}
+
+.pyroshield-preloader__responder-drift,
+.pyroshield-preloader__responder-fade {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.pyroshield-preloader__responder-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Feather the plate into the charcoal from every edge. */
+  -webkit-mask-image: radial-gradient(ellipse 62% 62% at 46% 44%, #000 12%, rgba(0, 0, 0, 0.55) 48%, transparent 78%);
+  mask-image: radial-gradient(ellipse 62% 62% at 46% 44%, #000 12%, rgba(0, 0, 0, 0.55) 48%, transparent 78%);
+  filter: saturate(0.5) contrast(1.05);
+}
+
+/* Duotone: deep blue in the shadows, fiery orange on the highlights. */
+.pyroshield-preloader__responder-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(210deg, rgba(249, 115, 22, 0.5) 0%, transparent 46%),
+    linear-gradient(20deg, rgba(11, 42, 107, 0.72) 8%, rgba(42, 95, 216, 0.28) 62%, transparent 100%);
+  mix-blend-mode: color;
+  -webkit-mask-image: radial-gradient(ellipse 62% 62% at 46% 44%, #000 12%, rgba(0, 0, 0, 0.55) 48%, transparent 78%);
+  mask-image: radial-gradient(ellipse 62% 62% at 46% 44%, #000 12%, rgba(0, 0, 0, 0.55) 48%, transparent 78%);
+}
+
+/* --------------------------------------------------------------------------
+   Ambient layers
+   -------------------------------------------------------------------------- */
+
+.pyroshield-preloader__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 74% 62% at 50% 50%, transparent 34%, rgba(8, 9, 11, 0.72) 100%);
+}
+
+/* The broad halo behind the type. It lives outside every clipping window, so
+   the per-character glow can stay tight and never gets sliced into a box.
+   Blue while the services cycle, ember once the tagline lands. */
+.pyroshield-preloader__bloom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(84vw, 860px);
+  aspect-ratio: 16 / 7;
+  /* The independent `translate` property, not `transform` — Framer Motion owns
+     `transform` on these nodes and would otherwise wipe the centring. */
+  translate: -50% -50%;
+  filter: blur(54px);
+  pointer-events: none;
+}
+
+.pyroshield-preloader__bloom--blue {
+  background: radial-gradient(ellipse 50% 44% at 50% 50%, rgba(91, 146, 255, 0.3), transparent 72%);
+}
+
+.pyroshield-preloader__bloom--ember {
+  background: radial-gradient(ellipse 52% 46% at 50% 50%, rgba(249, 115, 22, 0.34), transparent 74%);
+}
+
+.pyroshield-preloader__ember {
+  position: absolute;
+  bottom: -6%;
+  width: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--pyro-ember);
+  box-shadow: 0 0 6px 1px rgba(249, 115, 22, 0.75);
+  opacity: 0;
+  animation: pyroEmberRise var(--pyro-ember-duration, 7s) linear var(--pyro-ember-delay, 0s) infinite;
+  pointer-events: none;
+}
+
+@keyframes pyroEmberRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(calc(var(--pyro-ember-scale, 1) * 0.6));
+  }
+  12% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--pyro-ember-drift, 24px), -108vh, 0) scale(var(--pyro-ember-scale, 1));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Stage
+   -------------------------------------------------------------------------- */
+
+/* Words and tagline share one optical centre: the last service word lifts out
+   of the slot at the same moment the tagline rises into it. */
+.pyroshield-preloader__stage {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  will-change: transform;
+}
+
+.pyroshield-preloader__words {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--pyro-word-size) * 1.9);
+  transform: translateY(-50%);
+}
+
+.pyro-word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  font-size: var(--pyro-word-size);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  /* Letter-spacing hangs off the last glyph; pad the front back into balance. */
+  padding-left: 0.34em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* A word never breaks across lines — only whole words wrap. */
+.pyro-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.pyro-tagline {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.1em 0.3em;
+  width: min(88vw, 11em);
+  font-size: var(--pyro-tagline-size);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+}
+
+/* --------------------------------------------------------------------------
+   The split character
+   --------------------------------------------------------------------------
+   .pyro-char        the curtain window — clips everything outside the line box
+   .pyro-char__lift  the pane that rises through that window
+   .pyro-char__ink   the letter itself (gradient-filled via background-clip)
+   .pyro-char__glint the shimmer: the same glyph, masked to a narrow band that
+                     travels bottom-to-top in lockstep with the lift, so the
+                     light traces the letter exactly as the curtain uncovers it
+   -------------------------------------------------------------------------- */
+
+.pyro-char {
+  display: inline-block;
+  overflow: hidden;
+  /* The clip window is grown on every side and pulled back with negative
+     margins, so layout is untouched but the letter's own glow has room to
+     breathe before it meets the clip edge. Without this the drop-shadow gets
+     sliced into a visible rectangle around each glyph. Neighbouring windows
+     overlap horizontally, which blends the glow into one continuous field. */
+  padding: 0.42em 0.3em 0.26em;
+  margin: -0.42em -0.3em -0.26em;
+}
+
+.pyro-char__lift {
+  position: relative;
+  display: block;
+  /* Must clear the padded bottom edge (1em box + 0.26em padding = 126%), or
+     the tops of the not-yet-revealed glyphs peek out below the curtain. */
+  transform: translate3d(0, 150%, 0);
+  will-change: transform;
+}
+
+.pyro-char__ink {
+  display: block;
+  background-image: linear-gradient(180deg, var(--pyro-blue-lift) 0%, var(--pyro-blue) 56%, var(--pyro-blue-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* Kept tight enough to stay inside the padded window — the broad ambient
+     halo is painted by .pyroshield-preloader__bloom, which is never clipped. */
+  filter: drop-shadow(0 0 7px rgba(91, 146, 255, 0.4));
+}
+
+.pyro-char__glint {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: linear-gradient(180deg, var(--pyro-ember-hot) 0%, var(--pyro-ember) 34%, var(--pyro-orange) 62%, var(--pyro-orange-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* A soft band, 2.6x the box, slid across it. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 30%,
+    rgba(0, 0, 0, 0.85) 44%,
+    #000 50%,
+    rgba(0, 0, 0, 0.85) 56%,
+    rgba(0, 0, 0, 0.12) 70%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 30%,
+    rgba(0, 0, 0, 0.85) 44%,
+    #000 50%,
+    rgba(0, 0, 0, 0.85) 56%,
+    rgba(0, 0, 0, 0.12) 70%,
+    transparent 100%
+  );
+  -webkit-mask-size: 100% 260%;
+  mask-size: 100% 260%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0% 0%;
+  mask-position: 0% 0%;
+  filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.75)) drop-shadow(0 0 10px rgba(239, 68, 68, 0.4));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Entering: curtain rise + shimmer trace ------------------------------ */
+
+.pyro-char--in .pyro-char__lift {
+  animation: pyroCharRise var(--pyro-char-duration) var(--pyro-ease) both;
+  animation-delay: calc(var(--i) * var(--pyro-char-stagger));
+}
+
+.pyro-char--in .pyro-char__glint {
+  animation: pyroGlintTrace var(--pyro-char-duration) var(--pyro-ease) both;
+  animation-delay: calc(var(--i) * var(--pyro-char-stagger));
+}
+
+@keyframes pyroCharRise {
+  from {
+    transform: translate3d(0, 150%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pyroGlintTrace {
+  0% {
+    opacity: 0;
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+  }
+  14% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    -webkit-mask-position: 0% 100%;
+    mask-position: 0% 100%;
+  }
+}
+
+/* ---- Leaving: the same stagger, so mid-swap the line reads as a hybrid ----
+   left-hand letters already belong to the next word while the right-hand
+   letters are still the old one, exactly as in the reference. */
+
+.pyro-char--out .pyro-char__lift {
+  animation: pyroCharExit var(--pyro-char-duration) var(--pyro-ease) both;
+  animation-delay: calc(var(--i) * var(--pyro-char-stagger));
+}
+
+@keyframes pyroCharExit {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -150%, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tagline — fiery orange, and it keeps shimmering after it lands.
+   Per-character delay on the sheen turns the highlight into a wave that runs
+   left to right across the line.
+   -------------------------------------------------------------------------- */
+
+.pyro-tagline .pyro-char__ink {
+  background-image: linear-gradient(
+    100deg,
+    var(--pyro-orange-deep) 0%,
+    var(--pyro-orange) 30%,
+    var(--pyro-ember) 46%,
+    var(--pyro-ember-hot) 50%,
+    var(--pyro-ember) 54%,
+    var(--pyro-orange) 70%,
+    var(--pyro-orange-deep) 100%
+  );
+  background-size: 320% 100%;
+  background-position: 140% 50%;
+  filter: drop-shadow(0 0 9px rgba(249, 115, 22, 0.45));
+  animation: pyroSheen 3.4s linear infinite;
+  animation-delay: calc(var(--i) * 55ms);
+}
+
+.pyro-tagline .pyro-char__glint {
+  background-image: linear-gradient(180deg, #fffaf2 0%, var(--pyro-ember-hot) 40%, var(--pyro-ember) 100%);
+  filter: drop-shadow(0 0 6px rgba(255, 213, 160, 0.85)) drop-shadow(0 0 12px rgba(249, 115, 22, 0.5));
+}
+
+@keyframes pyroSheen {
+  from {
+    background-position: 140% 50%;
+  }
+  to {
+    background-position: -140% 50%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Chrome: wordmark, hairline meter, curtain edge
+   -------------------------------------------------------------------------- */
+
+.pyroshield-preloader__mark {
+  position: absolute;
+  inset-inline: 0;
+  top: clamp(1.5rem, 5vh, 3rem);
+  display: flex;
+  justify-content: center;
+  font-size: clamp(0.5rem, 1.5vw, 0.62rem);
+  font-weight: 600;
+  letter-spacing: 0.52em;
+  text-indent: 0.52em;
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.pyroshield-preloader__mark b {
+  font-weight: 600;
+  color: rgba(249, 115, 22, 0.78);
+}
+
+.pyroshield-preloader__meter {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(1.6rem, 6vh, 3.2rem);
+  margin: 0 auto;
+  width: min(220px, 42vw);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.pyroshield-preloader__meter-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  /* 61.8% deep blue, 38.2% fiery orange. */
+  background: linear-gradient(90deg, var(--pyro-blue-deep) 0%, var(--pyro-blue-lift) 61.8%, var(--pyro-orange) 82%, var(--pyro-orange-deep) 100%);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+}
+
+/* The lit edge that rides up with the curtain on exit. */
+.pyroshield-preloader__edge {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--pyro-blue-lift) 24%, var(--pyro-ember-hot) 50%, var(--pyro-orange-deep) 76%, transparent);
+  box-shadow: 0 0 18px 2px rgba(249, 115, 22, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pyroshield-preloader[data-phase='exit'] .pyroshield-preloader__edge {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — hold the final frame, no cycling, no shimmer, no drift.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pyroshield-preloader .pyro-char__lift {
+    transform: none;
+    animation: none !important;
+  }
+
+  .pyroshield-preloader .pyro-char__glint,
+  .pyroshield-preloader__ember {
+    display: none;
+  }
+
+  .pyro-tagline .pyro-char__ink {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
