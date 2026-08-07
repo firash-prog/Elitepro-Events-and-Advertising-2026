@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router'
 import Lenis from 'lenis'
 import { AnimatePresence } from 'framer-motion'
 import { I18nProvider } from '@/i18n'
+import PyroshieldPreloaderDemo from '@/pages/PyroshieldPreloaderDemo'
 import Cursor from '@/components/Cursor'
 import Navbar from '@/components/Navbar'
 import Preloader from '@/components/Preloader'
@@ -19,6 +21,16 @@ import RfpWizard from '@/sections/RfpWizard'
 import Footer from '@/sections/Footer'
 
 export default function App() {
+  return (
+    <Routes>
+      {/* Standalone harness for the Pyroshield kinetic-type preloader. */}
+      <Route path="/pyroshield" element={<PyroshieldPreloaderDemo />} />
+      <Route path="*" element={<EliteproSite />} />
+    </Routes>
+  )
+}
+
+function EliteproSite() {
   const [intro, setIntro] = useState(true)
   const finishIntro = useCallback(() => setIntro(false), [])
 
