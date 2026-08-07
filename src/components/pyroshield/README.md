@@ -32,7 +32,7 @@ callback once the curtain has cleared the viewport. Lock `overflow` on
 | Prop | Default | Notes |
 | --- | --- | --- |
 | `onDone` | – | Fired after the curtain clears. |
-| `wordHoldMs` | `820` | Hold per service word (brief calls for 750–1000). |
+| `wordHoldMs` | `900` | Dwell *after* a word is fully revealed, not a flat period. |
 | `taglineHoldMs` | `1500` | Tagline dwell before the curtain. |
 | `exitMs` | `950` | Curtain duration. |
 | `charStaggerMs` | `42` | Per-character delay of the reveal wave. |
@@ -40,7 +40,9 @@ callback once the curtain has cleared the viewport. Lock `overflow` on
 | `words` | `PYROSHIELD_SERVICES` | Maintenance, Detection, Extinguishers, Evacuation. |
 | `tagline` | `PYROSHIELD_TAGLINE` | `Ignite Safety, Shield Life.` |
 
-Default run time is `4 × 820 + 1500 + 950` ≈ **5.6s**.
+Each word's slot is its own reveal time (`charDuration + (len-1) × stagger`) plus
+`wordHoldMs`, so a 13-character word gets the same dwell as a 9-character one.
+Default run time is ≈ **10.2s**; lower `wordHoldMs` to shorten it.
 
 ## How the motion works
 
@@ -81,8 +83,8 @@ orchestration — bloom cross-fade, responder drift, meter, curtain.
 
 - **No shield or flame mark.** Brand is carried by colour and typography only.
 - **Palette.** Deep blue `#0b2a6b → #5b92ff` for the service words; fiery orange
-  `#f46c49` / `#e85b3d` (through `#ffc48a`) for the tagline, the shimmer and the
-  embers; dark charcoal `#101113 → #17181b` ground.
+  `#f97316 → #ef4444` (through `#ffc48a`) for the tagline, the shimmer and the
+  embers; dark charcoal `#0a0c0f → #0f1115` ground.
 - **Golden ratio.** ~61.8% of the type is blue, ~38.2% orange, and
   `--pyro-tagline-size` is exactly `1.618 ×` `--pyro-word-size` at every stop of
   the `clamp()` — floor, viewport slope and ceiling.

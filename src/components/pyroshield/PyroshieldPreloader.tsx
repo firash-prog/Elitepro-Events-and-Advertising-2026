@@ -12,7 +12,11 @@ export const PYROSHIELD_TAGLINE = 'Ignite Safety, Shield Life.'
 export type PyroshieldPreloaderProps = {
   /** Fired once the curtain has cleared the viewport. */
   onDone?: () => void
-  /** How long each service word holds before the swap begins (0.75s–1s). */
+  /**
+   * How long a word sits fully revealed before it slides away — a true hold,
+   * measured from the moment its last character lands, not a fixed period.
+   * A long word therefore gets the same dwell as a short one.
+   */
   wordHoldMs?: number
   /** How long the tagline holds before the curtain rises. */
   taglineHoldMs?: number
@@ -37,7 +41,7 @@ function jitter(seed: number) {
 
 export default function PyroshieldPreloader({
   onDone,
-  wordHoldMs = 820,
+  wordHoldMs = 900,
   taglineHoldMs = 1500,
   exitMs = 950,
   charStaggerMs = 42,
@@ -63,6 +67,23 @@ export default function PyroshieldPreloader({
     onDoneRef.current = onDone
   }, [onDone])
 
+  /**
+   * A word is not "held" until its last character has landed, and long words
+   * take longer to reveal than short ones. So each word's slot is its own
+   * reveal time plus the hold — never a flat period, which would start the
+   * swap while the tail of a long word was still rising.
+   */
+  const schedule = useMemo(() => {
+    const revealMs = (word: string) => charDurationMs + Math.max(0, word.length - 1) * charStaggerMs
+    const starts: number[] = []
+    let t = 0
+    for (const word of words) {
+      starts.push(t)
+      t += revealMs(word) + wordHoldMs
+    }
+    return { starts, taglineAt: t }
+  }, [words, wordHoldMs, charDurationMs, charStaggerMs])
+
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = []
     const at = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms))
@@ -72,22 +93,22 @@ export default function PyroshieldPreloader({
       at(REDUCED_HOLD_MS, () => setExiting(true))
       at(REDUCED_HOLD_MS + REDUCED_EXIT_MS, () => onDoneRef.current?.())
     } else {
-      for (let i = 1; i <= words.length; i += 1) {
-        at(i * wordHoldMs, () => setIndex(i))
+      for (let i = 1; i < words.length; i += 1) {
+        at(schedule.starts[i], () => setIndex(i))
       }
-      const taglineAt = words.length * wordHoldMs
-      at(taglineAt + taglineHoldMs, () => setExiting(true))
-      at(taglineAt + taglineHoldMs + exitMs, () => onDoneRef.current?.())
+      at(schedule.taglineAt, () => setIndex(words.length))
+      at(schedule.taglineAt + taglineHoldMs, () => setExiting(true))
+      at(schedule.taglineAt + taglineHoldMs + exitMs, () => onDoneRef.current?.())
     }
 
     return () => timers.forEach(clearTimeout)
-  }, [reduced, words, wordHoldMs, taglineHoldMs, exitMs])
+  }, [reduced, words, schedule, taglineHoldMs, exitMs])
 
   const showingTagline = index >= words.length
   const phase = exiting ? 'exit' : showingTagline ? 'tagline' : 'words'
 
   /** Total run time before the curtain, used to pace the hairline meter. */
-  const runMs = reduced ? REDUCED_HOLD_MS : words.length * wordHoldMs + taglineHoldMs
+  const runMs = reduced ? REDUCED_HOLD_MS : schedule.taglineAt + taglineHoldMs
 
   const embers = useMemo(
     () =>

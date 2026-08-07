@@ -12,9 +12,9 @@
    ========================================================================== */
 
 .pyroshield-preloader {
-  --pyro-charcoal: #17181b;
-  --pyro-charcoal-deep: #101113;
-  --pyro-charcoal-lift: #212327;
+  --pyro-charcoal: #0f1115;
+  --pyro-charcoal-deep: #0a0c0f;
+  --pyro-charcoal-lift: #1b1e24;
 
   /* Primary — deep blue (61.8%) */
   --pyro-blue-deep: #0b2a6b;
@@ -22,8 +22,8 @@
   --pyro-blue-lift: #5b92ff;
 
   /* Accent — fiery orange-red (38.2%) */
-  --pyro-orange: #f46c49;
-  --pyro-orange-deep: #e85b3d;
+  --pyro-orange: #f97316;
+  --pyro-orange-deep: #ef4444;
   --pyro-ember: #ffc48a;
   --pyro-ember-hot: #fff1dc;
 
@@ -43,7 +43,7 @@
   overflow: hidden;
   background:
     radial-gradient(ellipse 90% 60% at 50% 42%, rgba(43, 96, 216, 0.1), transparent 68%),
-    radial-gradient(ellipse 70% 46% at 50% 96%, rgba(232, 91, 61, 0.11), transparent 70%),
+    radial-gradient(ellipse 70% 46% at 50% 96%, rgba(239, 68, 68, 0.11), transparent 70%),
     linear-gradient(180deg, var(--pyro-charcoal-deep) 0%, var(--pyro-charcoal) 48%, var(--pyro-charcoal-deep) 100%);
   font-family: Montserrat, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: #fff;
@@ -94,7 +94,7 @@
 .pyroshield-preloader__responder-tint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(210deg, rgba(244, 108, 73, 0.5) 0%, transparent 46%),
+  background: linear-gradient(210deg, rgba(249, 115, 22, 0.5) 0%, transparent 46%),
     linear-gradient(20deg, rgba(11, 42, 107, 0.72) 8%, rgba(42, 95, 216, 0.28) 62%, transparent 100%);
   mix-blend-mode: color;
   -webkit-mask-image: radial-gradient(ellipse 62% 62% at 46% 44%, #000 12%, rgba(0, 0, 0, 0.55) 48%, transparent 78%);
@@ -133,7 +133,7 @@
 }
 
 .pyroshield-preloader__bloom--ember {
-  background: radial-gradient(ellipse 52% 46% at 50% 50%, rgba(244, 108, 73, 0.34), transparent 74%);
+  background: radial-gradient(ellipse 52% 46% at 50% 50%, rgba(249, 115, 22, 0.34), transparent 74%);
 }
 
 .pyroshield-preloader__ember {
@@ -143,7 +143,7 @@
   height: 2px;
   border-radius: 999px;
   background: var(--pyro-ember);
-  box-shadow: 0 0 6px 1px rgba(244, 108, 73, 0.75);
+  box-shadow: 0 0 6px 1px rgba(249, 115, 22, 0.75);
   opacity: 0;
   animation: pyroEmberRise var(--pyro-ember-duration, 7s) linear var(--pyro-ember-delay, 0s) infinite;
   pointer-events: none;
@@ -310,7 +310,7 @@
   mask-repeat: no-repeat;
   -webkit-mask-position: 0% 0%;
   mask-position: 0% 0%;
-  filter: drop-shadow(0 0 5px rgba(244, 108, 73, 0.75)) drop-shadow(0 0 10px rgba(232, 91, 61, 0.4));
+  filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.75)) drop-shadow(0 0 10px rgba(239, 68, 68, 0.4));
   opacity: 0;
   pointer-events: none;
 }
@@ -392,14 +392,14 @@
   );
   background-size: 320% 100%;
   background-position: 140% 50%;
-  filter: drop-shadow(0 0 9px rgba(244, 108, 73, 0.45));
+  filter: drop-shadow(0 0 9px rgba(249, 115, 22, 0.45));
   animation: pyroSheen 3.4s linear infinite;
   animation-delay: calc(var(--i) * 55ms);
 }
 
 .pyro-tagline .pyro-char__glint {
   background-image: linear-gradient(180deg, #fffaf2 0%, var(--pyro-ember-hot) 40%, var(--pyro-ember) 100%);
-  filter: drop-shadow(0 0 6px rgba(255, 213, 160, 0.85)) drop-shadow(0 0 12px rgba(244, 108, 73, 0.5));
+  filter: drop-shadow(0 0 6px rgba(255, 213, 160, 0.85)) drop-shadow(0 0 12px rgba(249, 115, 22, 0.5));
 }
 
 @keyframes pyroSheen {
@@ -430,7 +430,7 @@
 
 .pyroshield-preloader__mark b {
   font-weight: 600;
-  color: rgba(244, 108, 73, 0.78);
+  color: rgba(249, 115, 22, 0.78);
 }
 
 .pyroshield-preloader__meter {
@@ -451,7 +451,7 @@
   transform-origin: left center;
   /* 61.8% deep blue, 38.2% fiery orange. */
   background: linear-gradient(90deg, var(--pyro-blue-deep) 0%, var(--pyro-blue-lift) 61.8%, var(--pyro-orange) 82%, var(--pyro-orange-deep) 100%);
-  box-shadow: 0 0 10px rgba(244, 108, 73, 0.5);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
 }
 
 /* The lit edge that rides up with the curtain on exit. */
@@ -461,7 +461,7 @@
   bottom: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--pyro-blue-lift) 24%, var(--pyro-ember-hot) 50%, var(--pyro-orange-deep) 76%, transparent);
-  box-shadow: 0 0 18px 2px rgba(244, 108, 73, 0.55);
+  box-shadow: 0 0 18px 2px rgba(249, 115, 22, 0.55);
   opacity: 0;
   pointer-events: none;
 }
