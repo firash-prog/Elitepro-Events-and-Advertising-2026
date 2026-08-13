@@ -5,6 +5,8 @@ import {
   Sparkles, Phone, Mail, MapPin, ArrowUpRight,
 } from 'lucide-react'
 import { useI18n, type DictKey } from '@/i18n'
+import { servicePages } from '@/data/servicePages'
+import { locationPages } from '@/data/locationPages'
 
 const PILLARS: { icon: typeof PartyPopper; label: DictKey }[] = [
   { icon: PartyPopper, label: 'nav.cap1' },
@@ -15,12 +17,16 @@ const PILLARS: { icon: typeof PartyPopper; label: DictKey }[] = [
 ]
 
 const MAIN_LINKS: { href: string; label: DictKey; num: string }[] = [
-  { href: '#top', label: 'nav.home', num: '01' },
-  { href: '#about', label: 'nav.about', num: '02' },
-  { href: '#work', label: 'nav.work', num: '03' },
-  { href: '#locations', label: 'nav.locations', num: '04' },
-  { href: '#contact', label: 'nav.contact', num: '05' },
+  { href: '/#top', label: 'nav.home', num: '01' },
+  { href: '/#about', label: 'nav.about', num: '02' },
+  { href: '/#work', label: 'nav.work', num: '03' },
+  { href: '/#locations', label: 'nav.locations', num: '04' },
+  { href: '/#contact', label: 'nav.contact', num: '05' },
 ]
+
+// Nav flyout only surfaces a few of the 17 services — pulled from the same
+// bilingual data source as the pages themselves, so labels stay in sync.
+const NAV_SERVICE_SLUGS = ['event-management', 'exhibition-stands', 'catering-hospitality', 'av-led-screen-rental']
 
 export default function Navbar() {
   const { t, lang, setLang } = useI18n()
@@ -58,7 +64,7 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8">
-          <a href="#top" className="flex items-center gap-3" onClick={go}>
+          <a href="/#top" className="flex items-center gap-3" onClick={go}>
             <img src="/media/logo.png" alt="ElitePro Events & Advertising" className="h-10 w-auto" />
             <div className="hidden leading-tight sm:block">
               <span className="font-display text-sm font-bold tracking-[0.22em] text-white">ELITEPRO</span>
@@ -221,7 +227,7 @@ export default function Navbar() {
                           {PILLARS.map((p) => (
                             <a
                               key={p.label}
-                              href="#capabilities"
+                              href="/#capabilities"
                               onClick={go}
                               className="group/item flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm font-semibold text-white/65 transition-all hover:bg-white/5 hover:text-white"
                             >
@@ -234,6 +240,50 @@ export default function Navbar() {
                     )}
                   </AnimatePresence>
                 </motion.div>
+
+                {/* Services & Locations quick links */}
+                <motion.div
+                  initial={{ opacity: 0, x: lang === 'ar' ? 40 : -40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.45, delay: 0.55 }}
+                  className="mt-4 grid grid-cols-2 gap-6 border-t border-white/8 pt-4"
+                >
+                  <div>
+                    <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                      {lang === 'ar' ? 'الخدمات' : 'Services'}
+                    </span>
+                    <div className="flex flex-col gap-1">
+                      {NAV_SERVICE_SLUGS.map((slug) => {
+                        const s = servicePages.find((sp) => sp.slug === slug)
+                        if (!s) return null
+                        const href = lang === 'ar' ? `/ar/services/${slug}` : `/services/${slug}`
+                        return (
+                          <a key={slug} href={href} onClick={go} className="rounded-lg px-1 py-1.5 text-sm font-semibold text-white/65 transition-colors hover:text-[#d4af37]">
+                            {s[lang].crumb}
+                          </a>
+                        )
+                      })}
+                      <a href={lang === 'ar' ? '/ar/services' : '/services'} onClick={go} className="rounded-lg px-1 py-1.5 text-sm font-bold text-[#d4af37] transition-colors hover:text-[#f5e6b8]">
+                        {lang === 'ar' ? 'كل الخدمات ←' : 'View All Services →'}
+                      </a>
+                    </div>
+                  </div>
+                  <div>
+                    <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                      {lang === 'ar' ? 'المواقع' : 'Locations'}
+                    </span>
+                    <div className="flex flex-col gap-1">
+                      {locationPages.map((l) => {
+                        const href = lang === 'ar' ? `/ar/locations/${l.slug}` : `/locations/${l.slug}`
+                        return (
+                          <a key={l.slug} href={href} onClick={go} className="rounded-lg px-1 py-1.5 text-sm font-semibold text-white/65 transition-colors hover:text-[#d4af37]">
+                            {l[lang].city}
+                          </a>
+                        )
+                      })}
+                    </div>
+                  </div>
+                </motion.div>
               </nav>
 
               {/* Side panel: CTA + contact + hubs */}
@@ -244,7 +294,7 @@ export default function Navbar() {
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
                 <a
-                  href="#rfp"
+                  href="/#rfp"
                   onClick={go}
                   className="magnetic-btn group flex items-center justify-between rounded-2xl bg-[#d4af37] px-6 py-5 font-display text-lg font-extrabold text-black transition-all hover:bg-[#f5e6b8]"
                 >

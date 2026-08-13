@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { isArabicPath, toArabicPath, toEnglishPath } from '@/lib/lang-path'
 
 export type Lang = 'en' | 'ar'
 
@@ -628,7 +629,11 @@ const Ctx = createContext<I18nCtx>({
 })
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en')
+  // Language is derived from the URL path (/ar/... → Arabic, everything else
+  // → English) so every route is a genuinely distinct, crawlable document —
+  // not just two states of one client-only toggle.
+  const initialLang: Lang = typeof window !== 'undefined' && isArabicPath(window.location.pathname) ? 'ar' : 'en'
+  const [lang, setLang] = useState<Lang>(initialLang)
   const dir = lang === 'ar' ? 'rtl' : 'ltr'
 
   useEffect(() => {
@@ -638,7 +643,21 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const t = (k: DictKey) => dict[lang][k] ?? dict.en[k] ?? k
 
-  return <Ctx.Provider value={{ lang, dir, t, setLang }}>{children}</Ctx.Provider>
+  // Keep the URL in sync with the selected language (pushState, no reload):
+  // toggling from /services/exhibition-stands goes to
+  // /ar/services/exhibition-stands, not back to the homepage — every route
+  // has a real Arabic counterpart now.
+  const setLangAndUrl = (l: Lang) => {
+    setLang(l)
+    if (typeof window === 'undefined') return
+    const current = window.location.pathname
+    const target = l === 'ar' ? toArabicPath(current) : toEnglishPath(current)
+    if (current !== target) {
+      window.history.replaceState(null, '', target + window.location.search)
+    }
+  }
+
+  return <Ctx.Provider value={{ lang, dir, t, setLang: setLangAndUrl }}>{children}</Ctx.Provider>
 }
 
 export const useI18n = () => useContext(Ctx)

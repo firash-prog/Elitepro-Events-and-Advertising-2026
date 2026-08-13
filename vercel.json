@@ -2,5 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "corepack enable && pnpm install --frozen-lockfile",
   "buildCommand": "pnpm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/ar", "destination": "/ar/index.html" },
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/ar/services", "destination": "/ar/services/index.html" },
+    { "source": "/services/:slug", "destination": "/services/:slug/index.html" },
+    { "source": "/ar/services/:slug", "destination": "/ar/services/:slug/index.html" },
+    { "source": "/locations/:slug", "destination": "/locations/:slug/index.html" },
+    { "source": "/ar/locations/:slug", "destination": "/ar/locations/:slug/index.html" }
+  ]
 }
