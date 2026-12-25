@@ -322,74 +322,6 @@ html[dir='rtl'] .scroll-progress {
   box-shadow: 0 14px 40px -10px rgba(212, 175, 55, 0.6), 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
-/* ---------- Preloader: cinematic stage ---------- */
-.preloader-vignette {
-  background: radial-gradient(ellipse 72% 62% at 50% 46%, transparent 42%, rgba(0, 0, 0, 0.55) 100%);
-}
-.preloader-cone {
-  position: absolute;
-  top: -8%;
-  left: 50%;
-  width: min(46vw, 560px);
-  height: 88vh;
-  transform: translateX(-50%);
-  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
-  background: linear-gradient(
-    180deg,
-    rgba(245, 230, 184, 0.14) 0%,
-    rgba(212, 175, 55, 0.07) 45%,
-    rgba(47, 107, 255, 0.03) 80%,
-    transparent 100%
-  );
-  filter: blur(10px);
-}
-.preloader-groundglow {
-  position: absolute;
-  left: 50%;
-  bottom: 12%;
-  width: min(56vw, 640px);
-  height: 90px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.16) 0%, rgba(47, 107, 255, 0.06) 55%, transparent 75%);
-  filter: blur(18px);
-}
-.preloader-haze {
-  position: absolute;
-  inset: -20%;
-  background:
-    radial-gradient(ellipse 45% 32% at 30% 55%, rgba(212, 175, 55, 0.05), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 72% 42%, rgba(47, 107, 255, 0.06), transparent 70%);
-  filter: blur(30px);
-  animation: haze-drift 14s ease-in-out infinite alternate;
-}
-@keyframes haze-drift {
-  from { transform: translateX(-3%) scale(1); }
-  to { transform: translateX(3%) scale(1.06); }
-}
-.preloader-mote {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(245, 230, 184, 0.8);
-  box-shadow: 0 0 6px 1px rgba(245, 230, 184, 0.5);
-  opacity: 0;
-  animation: mote-float 6s ease-in-out infinite;
-}
-@keyframes mote-float {
-  0% { opacity: 0; transform: translateY(14px) translateX(0); }
-  25% { opacity: 0.9; }
-  75% { opacity: 0.5; }
-  100% { opacity: 0; transform: translateY(-30px) translateX(10px); }
-}
-.preloader-glow-emerald {
-  text-shadow: 0 0 30px rgba(0, 230, 161, 0.55), 0 0 80px rgba(0, 230, 161, 0.25);
-}
-.preloader-blade {
-  background: linear-gradient(180deg, #0d2137 0%, #0a192f 100%);
-  border-inline-end: 1px solid rgba(212, 175, 55, 0.18);
-  transform-origin: top;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -402,8 +334,7 @@ html[dir='rtl'] .scroll-progress {
     transition-duration: 0.01ms !important;
   }
 
-  .ticker-track, .bg-grid-tech, .text-gold-gradient, .anim-float, .hero-zoom,
-  .preloader-haze, .preloader-mote {
+  .ticker-track, .bg-grid-tech, .text-gold-gradient, .anim-float, .hero-zoom {
     animation: none !important;
   }
 

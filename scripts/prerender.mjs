@@ -9,7 +9,7 @@
 // This script runs AFTER `vite build`. It:
 //   1. Serves the built dist/ folder locally
 //   2. Loads the page in headless Chrome and waits for the real UI to render
-//      (including the ~2.8s preloader animation to finish)
+//      (the Eli preloader skips itself for automated browsers)
 //   3. Captures the fully-rendered HTML
 //   4. Writes it back into dist/index.html
 //
@@ -81,12 +81,18 @@ async function snapshotRoute(browser, routePath, outFile) {
     await page.setViewport({ width: 1440, height: 1600 })
     await page.goto(`http://localhost:${PORT}${routePath}`, { waitUntil: 'networkidle0', timeout: 60000 })
 
-    // Wait for the preloader to finish and the real hero heading to be present.
+    // Wait for the real hero heading to be present.
     await page.waitForSelector('#main-content h1', { timeout: 15000 }).catch(() => {})
-    // Give framer-motion / lenis a moment to settle after the preloader exits.
+    // Give framer-motion / lenis a moment to settle.
     await new Promise((r) => setTimeout(r, 3200))
 
     let html = await page.evaluate(() => '<!doctype html>\n' + document.documentElement.outerHTML)
+
+    // The Eli film plays on the homepages only: visitors who land on a service
+    // or location page go straight to the content.
+    if (routePath !== '/' && routePath !== '/ar') {
+      html = html.replace(/\s*<!-- Eli film\.[^>]*-->\s*<script src="\/eli-preloader\/preloader\.js"><\/script>/, '')
+    }
 
     // The <head> canonical/og:url tags are static in source index.html and
     // always say "/". For the /ar snapshot, point them at /ar instead so

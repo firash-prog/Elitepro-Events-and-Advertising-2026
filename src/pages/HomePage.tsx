@@ -1,9 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import Lenis from 'lenis'
-import { AnimatePresence } from 'framer-motion'
 import Cursor from '@/components/Cursor'
 import Navbar from '@/components/Navbar'
-import Preloader from '@/components/Preloader'
 import ScrollProgress from '@/components/ScrollProgress'
 import WhatsAppFab from '@/components/WhatsAppFab'
 import Hero, { HeroMetrics } from '@/sections/Hero'
@@ -29,21 +27,19 @@ export default function HomePage() {
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   })
-  const [intro, setIntro] = useState(true)
-  const finishIntro = useCallback(() => setIntro(false), [])
-
-  // Lock scrolling while the preloader is up
-  useEffect(() => {
-    document.documentElement.style.overflow = intro ? 'hidden' : ''
-    return () => {
-      document.documentElement.style.overflow = ''
-    }
-  }, [intro])
-
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
+
+    // Hold smooth scrolling while the Eli film covers the page. Otherwise the
+    // wheel moves the page behind it and visitors arrive halfway down.
+    const film = document.getElementById('eli-preloader')
+    const release = () => lenis.start()
+    if (film && film.style.display !== 'none') {
+      lenis.stop()
+      window.addEventListener('eli-preloader:done', release, { once: true })
+    }
     let raf = 0
     const loop = (time: number) => {
       lenis.raf(time)
@@ -65,6 +61,7 @@ export default function HomePage() {
 
     return () => {
       cancelAnimationFrame(raf)
+      window.removeEventListener('eli-preloader:done', release)
       lenis.destroy()
       document.removeEventListener('click', onClick)
     }
@@ -73,7 +70,6 @@ export default function HomePage() {
   return (
     <div className="min-h-screen text-white">
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <AnimatePresence>{intro && <Preloader onDone={finishIntro} />}</AnimatePresence>
       <Cursor />
       <ScrollProgress />
       <Navbar />

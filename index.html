@@ -100,6 +100,8 @@
     <title>ElitePro Events &amp; Advertising — Live Production Across KSA &amp; the GCC</title>
   </head>
   <body>
+    <!-- Eli film. Must run before first paint, so no defer/async. scripts/prerender.mjs keeps it on the two homepages only. -->
+    <script src="/eli-preloader/preloader.js"></script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
