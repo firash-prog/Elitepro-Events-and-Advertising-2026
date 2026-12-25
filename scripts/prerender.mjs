@@ -133,13 +133,23 @@ async function main() {
   const server = await startServer(sourceDir)
   console.log(`[prerender] serving pristine build copy at http://localhost:${PORT} (source: ${sourceDir})`)
 
-  const executablePath = process.env.PRERENDER_CHROME_PATH || undefined
-
-  const browser = await puppeteer.launch({
+  // Vercel's build image lacks the system libraries that regular Chrome needs
+  // (libnspr4.so etc.), so there we use @sparticuz/chromium, which bundles
+  // them. Everywhere else, Puppeteer's own Chrome (or PRERENDER_CHROME_PATH).
+  let launchOptions = {
     headless: true,
-    executablePath,
+    executablePath: process.env.PRERENDER_CHROME_PATH || undefined,
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
-  })
+  }
+  if (process.env.VERCEL && !process.env.PRERENDER_CHROME_PATH) {
+    const { default: chromium } = await import('@sparticuz/chromium')
+    launchOptions = {
+      headless: 'shell',
+      executablePath: await chromium.executablePath(),
+      args: chromium.args,
+    }
+  }
+  const browser = await puppeteer.launch(launchOptions)
 
   // Every real route on the site. Service/location slugs are duplicated here
   // rather than imported from src/data/*.ts to keep this script dependency-free
