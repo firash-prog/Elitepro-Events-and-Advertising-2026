@@ -32,7 +32,7 @@ export type ServicePageContent = {
 export const servicePages: ServicePageContent[] = [
   {
     slug: "exhibition-stands",
-    stats: [{ valueEn: "12,000+ m²", labelEn: "Structures Built", valueAr: "12,000+ م²", labelAr: "مساحة إنشاءات" }, { valueEn: "72h", labelEn: "Rapid Deployment Capability", valueAr: "72 ساعة", labelAr: "قدرة الانتشار السريع" }, { valueEn: "850+", labelEn: "Events Delivered", valueAr: "+850", labelAr: "فعالية منفذة" }],
+    stats: [{ valueEn: "12,000+ m²", labelEn: "Structures Built", valueAr: "12,000+ م²", labelAr: "مساحة إنشاءات" }, { valueEn: "72h", labelEn: "Rapid Deployment Capability", valueAr: "72 ساعة", labelAr: "قدرة الانتشار السريع" }, { valueEn: "500+", labelEn: "Events Delivered", valueAr: "+500", labelAr: "فعالية منفذة" }],
     heroImage: undefined,
     heroVideo: undefined,
     heroVideoPoster: undefined,
@@ -76,7 +76,7 @@ export const servicePages: ServicePageContent[] = [
   },
   {
     slug: "event-management",
-    stats: [{ valueEn: "850+", labelEn: "Events Delivered", valueAr: "+850", labelAr: "فعالية منفذة" }, { valueEn: "98%", labelEn: "Client Retention", valueAr: "98%", labelAr: "نسبة استمرارية العملاء" }, { valueEn: "8K", labelEn: "Broadcast Capability", valueAr: "8K", labelAr: "قدرة بث" }],
+    stats: [{ valueEn: "500+", labelEn: "Events Delivered", valueAr: "+500", labelAr: "فعالية منفذة" }, { valueEn: "98%", labelEn: "Client Retention", valueAr: "98%", labelAr: "نسبة استمرارية العملاء" }, { valueEn: "8K", labelEn: "Broadcast Capability", valueAr: "8K", labelAr: "قدرة بث" }],
     heroImage: undefined,
     heroVideo: undefined,
     heroVideoPoster: undefined,

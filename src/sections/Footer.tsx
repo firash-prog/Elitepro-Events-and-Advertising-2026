@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { useI18n } from '@/i18n'
 
 export default function Footer() {
@@ -79,11 +79,6 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <h4 className="mb-3 mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#00e6a1]">
-              <ShieldCheck size={14} />
-              {t('footer.compliance')}
-            </h4>
-            <p className="text-xs leading-relaxed text-white/45">{t('footer.cr')}</p>
           </div>
         </div>
 
